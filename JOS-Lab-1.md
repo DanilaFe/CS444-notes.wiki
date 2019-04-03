@@ -12,13 +12,18 @@ Port 0x64 is keyboard port. Its bits are as follows:
 
 This means that we poll until we can write to the keyboart IO port. [See here](https://stackoverflow.com/questions/21078932/why-test-port-0x64-in-a-bootloader-before-switching-into-protected-mode).
 
-To enable A20, we write 0xd1 followed by 0xdf to the output port. 0xd1 is a command for the PS/2 controller ([see here](https://wiki.osdev.org/%228042%22_PS/2_Controller)]). It tells the controller to forward the next byte to the controller output port. The controller port's bit 1 is what turns on A20 (0xdf is basically a bunch of flags).
+To enable A20, we write 0xd1 followed by 0xdf to the output port. 0xd1 is a command for the PS/2 controller ([see here](https://wiki.osdev.org/%228042%22_PS/2_Controller)). It tells the controller to forward the next byte to the controller output port. The controller port's bit 1 is what turns on A20 (0xdf is basically a bunch of flags).
 
 GDT = [Global Description Table](https://en.m.wikipedia.org/wiki/Global_Descriptor_Table).
-cr0 = [Control Register 0](https://wiki.osdev.org/CPU_Registers_x86#CR0). Bit 0 (set during boot via "or 1") = enable protected mode.
+
+cr0 = [Control Register 0](https://wiki.osdev.org/CPU_Registers_x86#CR0). 
+
+Bit 0 (set during boot via "or 1") = enable protected mode.
 
 [?] ljmp with two arguments + kernel data segment selector?
+
 [?] All of main.c
+
 [?] Real vs protected mode
 
 Storage / disk reference [here](https://os.unexploitable.systems/ref.html)
