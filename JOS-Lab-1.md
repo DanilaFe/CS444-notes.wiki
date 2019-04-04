@@ -42,6 +42,9 @@ They're passed in via the stack. The return address is pushed after them, as wel
 3. Seems like pa is in ebx and count is in esi.
 4. Seems like the symbol table is gone, so the address of bootmain is just 0x7d19 (in case you want to break there)
 5. Actually, I'll include a table of useful locations below.
+6. This is just asm in general, but here's an [explanation](https://stackoverflow.com/questions/1658294/whats-the-purpose-of-the-lea-instruction) of what `lea` does.
+7. `movzwl` zero-extends and moves. Notice that e_phnum is 16-bit, while registers are 32-bit.
+8. Why `shl`? Aha! Pointer math :) We need to add the value in e_phnum to a pointer of type Proghdr, which it seems is 32 bytes. So, we move 32*ephnum bytes. Multiplying by 32 is the same as shifting left 5 times.
 
 |Location|Explanation|
 |---|---|
