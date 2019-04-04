@@ -1,3 +1,4 @@
+## main.S
 Port 0x64 is keyboard port. Its bits are as follows:
 ```
 0   Output buffer status (0 = empty, 1 = full) (must be set before attempting to read data from IO port 0x60)
@@ -22,9 +23,38 @@ Bit 0 (set during boot via "or 1") = enable protected mode.
 
 [?] ljmp with two arguments + kernel data segment selector?
 
+## main.c
+
 [?] All of main.c
 
 [?] Real vs protected mode
 
 Storage / disk reference [here](https://os.unexploitable.systems/ref.html)
 
+### Disassembly
+This was my first time reading disassembled C, and it might also be some of yours. Here's what I learned:
+
+1. SP is pretty volatile. When a function is called, it creates its own __stack frame__. It basically marks a new "bottom"
+of the stack via the EBP register (which is pushed onto the stack just before). This means that no matter what you do, right before return,
+you set SP to EBP, thus clearning the function's effect on the stack.
+2. It looks like the code following this deals with parameter passing. Note the offsets from ebp: 0x8, 0xc, 0x10. All of these differ by 4, and the params are all uint32_t's.
+They're passed in via the stack. The return address is pushed after them, as well as EBP (discussed above), which are both 32-bit (4 bytes). Thus, we start 8 bytes in, and read them into registers for easy access.
+3. Seems like pa is in ebx and count is in esi.
+4. Seems like the symbol table is gone, so the address of bootmain is just 0x7d19 (in case you want to break there)
+5. Actually, here's a table of some useful jump locations:
+|Location|Explanation|
+|---|---|
+|0x7d19|`bootmain`|
+|0x7cda|`readseg`|
+|0x7d30|Right after `bootmain`'s call to `readseg`|
+
+## ELF
+
+> The linker encodes the link address in the binary in various ways, such as when the code needs the address of a global variable, with the result that a binary usually won’t work if it is executing from an address that it is not linked for.
+
+[?] ^ Above quote
+
+[?] Does the BIOS's bootloader location determine the ELF header's load address, or is it the other way around?
+
+## Kernel
+PG = Paging. We enable paging in the Kernel, which [?] somehow triggers address translation via what I imagine is the GDT? Or whatever is inside `entrypgdir.c`. [?]
