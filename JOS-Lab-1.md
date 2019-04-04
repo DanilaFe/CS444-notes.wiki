@@ -41,7 +41,8 @@ you set SP to EBP, thus clearning the function's effect on the stack.
 They're passed in via the stack. The return address is pushed after them, as well as EBP (discussed above), which are both 32-bit (4 bytes). Thus, we start 8 bytes in, and read them into registers for easy access.
 3. Seems like pa is in ebx and count is in esi.
 4. Seems like the symbol table is gone, so the address of bootmain is just 0x7d19 (in case you want to break there)
-5. Actually, here's a table of some useful jump locations:
+5. Actually, I'll include a table of useful locations below.
+
 |Location|Explanation|
 |---|---|
 |0x7d19|`bootmain`|
