@@ -47,6 +47,7 @@ They're passed in via the stack. The return address is pushed after them, as wel
 8. Why `shl`? Aha! Pointer math :) We need to add the value in e_phnum to a pointer of type Proghdr, which it seems is 32 bytes. So, we move 32*ephnum bytes. Multiplying by 32 is the same as shifting left 5 times.
 
 __Note__: These addresses are compiler dependent. I found them on the server; They may not be the same elsewhere.
+
 |Location|Explanation|
 |---|---|
 |0x7d0a|`bootmain`|
