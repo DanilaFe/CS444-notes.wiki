@@ -46,11 +46,15 @@ They're passed in via the stack. The return address is pushed after them, as wel
 7. `movzwl` zero-extends and moves. Notice that e_phnum is 16-bit, while registers are 32-bit.
 8. Why `shl`? Aha! Pointer math :) We need to add the value in e_phnum to a pointer of type Proghdr, which it seems is 32 bytes. So, we move 32*ephnum bytes. Multiplying by 32 is the same as shifting left 5 times.
 
+__Note__: These addresses are compiler dependent. I found them on the server; They may not be the same elsewhere.
 |Location|Explanation|
 |---|---|
-|0x7d19|`bootmain`|
-|0x7cda|`readseg`|
-|0x7d30|Right after `bootmain`'s call to `readseg`|
+|0x7d0a|`bootmain`|
+|0x7cd1|`readseg`|
+|0x7d20|Right after `bootmain`'s call to `readseg`|
+|0x7d61|Right after `bootmain`'s for loop|
+|0x10000c| Entry point|
+|0xf010009d| `i386_init` |
 
 ## ELF
 
