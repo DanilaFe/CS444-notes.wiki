@@ -62,3 +62,13 @@ They're passed in via the stack. The return address is pushed after them, as wel
 
 ## Kernel
 PG = Paging. We enable paging in the Kernel, which [?] somehow triggers address translation via what I imagine is the GDT? Or whatever is inside `entrypgdir.c`. [?]
+
+### VGA / CGA
+[?] Why B8000? Where would I find the specification for this number? Can't seem to see it in the VGA/CGA pages.
+
+0xa55a is a __random value__. Notice `*cp = .. 0xA55A` followed by `if (*cp != 0xA55A)`. This tests if memory is writable. `cp` points to the CGA buffer, and if it's not writeable we have to use MONO instead of CGA.
+
+[?] MONO? CGA? Where are these things explained?
+[?] How does VGA / CGA determine what location in video memory it's reading from?
+
+Writing to VGA seems to be in the form (8 bits of attributes)(8 bits of character)
