@@ -3,6 +3,9 @@ Watch! Your! Width!
 `push %ds`, for instance, WILL NOT DO WHAT YOU WANT!
 It is a __32 bit register__, but the trap frame expects __16 bits__! Make sure to convert the registers. This will cause nasty bugs.
 
+Use %ax to access %es and %ds, but __not before you push it onto the stack!__ The interrupt handler goes into that register! Use `pushw` to push 16-bit values
+instead of 32-bit ones.
+
 Triple, no, quadruple check your function to create a new pgdir. If you fuck it up, the monitor will likely not report a missing mapping (mine, for instance, reads `kern_pgdir`, but you WILL page fault).
 
 Write and use the kernel monitor functions from lab 2! They're very useful.
